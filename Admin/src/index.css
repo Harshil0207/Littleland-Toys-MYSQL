@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+/* ✅ Base body styles with responsive font family */
+
+body {
+    font-family: "Montserrat", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ✅ Responsive scrollbar hiding utility */
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    /* Internet Explorer 10+ */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+    /* Safari and Chrome */
+}
+
+
+/* ✅ Responsive text line clamping utility */
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+/* ✅ Smooth slide-in animation for mobile menu */
+
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ✅ Smooth slide-out animation for mobile menu */
+
+@keyframes slideOut {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+}
+
+
+/* ✅ Animation utility classes */
+
+.animate-slideIn {
+    animation: slideIn 0.4s ease forwards;
+}
+
+.animate-slideOut {
+    animation: slideOut 0.4s ease forwards;
+}
+
+
+/* ✅ Responsive focus states for better accessibility */
+
+@media (prefers-reduced-motion: no-preference) {
+    .focus-ring {
+        transition: all 0.2s ease-in-out;
+    }
+}
+
+
+/* ✅ Mobile-first responsive utilities */
+
+@media (max-width: 640px) {
+    .mobile-hidden {
+        display: none;
+    }
+}
+
+@media (min-width: 641px) {
+    .desktop-hidden {
+        display: none;
+    }
+}
+
+
+/* ✅ High contrast mode support */
+
+@media (prefers-contrast: high) {
+    .border-gray-200 {
+        border-color: #000;
+    }
+
+    .text-gray-600 {
+        color: #000;
+    }
+
+    .bg-gray-100 {
+        background-color: #fff;
+    }
+}
